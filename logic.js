@@ -356,6 +356,7 @@
           card: card, benefit: b.benefit, value: b.value,
           reset: b.reset, desc: b.desc, key: key,
           currency: catalog.cards[card].currency || "USD",
+          count: b.count || 1,
           note: (profile.notes || {})[key] || "",
           expires: expiryFor(b.reset, annISO, t)
         };
@@ -364,6 +365,15 @@
             saved.used_periods.slice() : [];
           entry.available =
             entry.used_periods.indexOf(currentPeriod(b.reset, t)) < 0;
+        } else if (b.count && b.count > 1) {
+          /* A fixed number of independent uses within one reset cycle -
+             e.g. 4 Admirals Club passes per calendar year. Unlike a
+             calendar period, no single slot is "the current one": all
+             unused slots are simultaneously available, and the benefit
+             stays available until every slot has been used. */
+          entry.used_periods = (saved && saved.used_periods) ?
+            saved.used_periods.slice() : [];
+          entry.available = entry.used_periods.length < b.count;
         } else {
           entry.available = !(saved && saved.used === true);
         }
@@ -376,7 +386,7 @@
   function snapshotState(benefits) {
     var st = {};
     benefits.forEach(function (b) {
-      if (RECURRING[b.reset]) {
+      if (RECURRING[b.reset] || (b.count && b.count > 1)) {
         if (b.used_periods && b.used_periods.length) {
           st[b.key] = { used_periods: b.used_periods.slice() };
         }
@@ -389,19 +399,22 @@
 
   /* ---- value accounting ----
      A $10/month credit is worth $120 over a year, and each flipped
-     month captures $10 of it. Per Stay benefits have no fixed annual
-     value, so they contribute nothing to these totals. */
-  function periodsPerYear(reset) {
+     month captures $10 of it. A benefit with a fixed count works the
+     same way: value is PER USE, so 4 passes worth $75 each carries
+     $300 of annual value, exactly like a $75/quarter credit would.
+     Per Stay benefits have no fixed annual value, so they contribute
+     nothing to these totals. */
+  function periodsPerYear(reset, count) {
     if (RECURRING[reset]) return RECURRING[reset];
     if (reset === "Per Stay") return 0;
-    return 1;
+    return (count && count > 1) ? count : 1;
   }
   function annualValue(b) {
-    return (b.value || 0) * periodsPerYear(b.reset);
+    return (b.value || 0) * periodsPerYear(b.reset, b.count);
   }
   function usedValue(b) {
     if (!b.value) return 0;
-    if (RECURRING[b.reset]) {
+    if (RECURRING[b.reset] || (b.count && b.count > 1)) {
       return b.value * ((b.used_periods || []).length);
     }
     return b.available ? 0 : b.value;

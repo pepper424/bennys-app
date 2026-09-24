@@ -1,6 +1,6 @@
 {
- "catalog_version": "2026-07-30d",
- "audited": "2026-07-30a: STRUCTURAL CORRECTION on top of the 2026-07-29f full audit. The `value` field was overloaded and conflated three different things, which inflated apparent card value. Now disambiguated: value_type='credit' means real statement-credit dollars (a trackable pot); value_type='estimate' means the editorial worth of a non-cash perk such as a free night, companion certificate, lounge membership, or bundled subscription (NOT a dollar pot - it is used once, not drawn down); value_type='none' means no dollar value. New `gate` field marks benefits that do not exist until a spend or relationship threshold is met - 28 benefits are gated, led by the Sapphire Reserve's $75,000 tier. Also split the CSR $75K bundle into the $250 Shops credit, the separate $500 Southwest credit, and zero-value status unlocks; fixed a unit collision on Atmos Summit lounge passes where value=2 meant 2 passes rather than $2 (now count=2); and zeroed the obsolete Southwest Upgraded Boardings value. EARN AUDIT COMPLETE: all 195 cards carry an `earn` block (currency, one-line summary, rate table with caps, notes). Cards with no rewards program - secured, credit-builder, and 0%-APR products - state that plainly rather than implying earning that doesn't exist. Credit-union entries decline to guess at unpublished rates and flag verify-with-issuer instead. Notable corrections across the earn audit: Amex Gold prepaid hotels 2x to 5x (Apr 30 2026); Venture X and Venture gained 5x Capital One Entertainment; Altitude Connect 4x gas capped $1,000/quarter; Altitude Go 4x dining capped $2,000/quarter since Apr 14 2025; Altitude Reserve 3x mobile wallet capped $5,000/cycle since Dec 15 2025; Navy Federal cashRewards is 1.5% standard with 2% only on the Plus version issued at a $5,000+ limit; USAA Cashback Plus caps are per-category; Citi Dividend carries a hard $300 annual cash-back ceiling.",
+ "catalog_version": "2026-09-23",
+ "audited": "2026-09-23: live-verified 15 of the top-30 cards against issuer sources (Sapphire Reserve, United Club Infinite, Bonvoy Brilliant, Delta Reserve/Platinum, AAdvantage Executive, Hilton Aspire/Surpass, BofA Premium Rewards Elite, Bilt Palladium, Citi Prestige, Ritz-Carlton, Southwest Priority/Premier/Plus). Found and corrected: Sapphire Reserve Edit credit restructure (Jan 2026), AAdvantage Executive's Aug 23 2026 refresh (fee, rename, new AA Vacations credit, updated Admirals Club and Lyft values), two missing Hertz status benefits on the Delta cards, missing cell phone protection on Hilton Aspire, an obsolete Southwest Priority credit that ended Jan 2025, and two small United Club Infinite corrections. Confirmed clean with no changes needed: Bonvoy Brilliant, Hilton Surpass, BofA Premium Rewards Elite, Bilt Palladium. Remaining 9 of the top-30 (Amex Platinum x3 variants, United Quest, Delta Gold, Amex Gold, Marriott Bevy/Bountiful, IHG Premier) were not re-verified this session and stay flagged verify_priority.",
  "cards": {
   "Amex Platinum": {
    "meta": "American Express - $895 AF",
@@ -177,7 +177,8 @@
      }
     ],
     "notes": "Weak everyday earner - the card's value is in credits and lounge access, not multipliers. Pair it with an Amex Gold for dining and groceries. Points transfer to 20+ airline and hotel partners; Amex charges a $0.0006-per-point excise tax offset fee (max $99) on transfers to U.S. programs like Delta."
-   }
+   },
+   "verify_priority": true
   },
   "Amex Schwab Platinum": {
    "meta": "Amex x Charles Schwab - $895 AF",
@@ -368,7 +369,8 @@
      }
     ],
     "notes": "Identical earning to the standard Platinum. The Schwab differentiator is redemption, not earning: points cash out to a Schwab brokerage account at a fixed rate, giving Membership Rewards a guaranteed cash floor most Amex cards lack. Requires an eligible Schwab account."
-   }
+   },
+   "verify_priority": true
   },
   "Amex Morgan Stanley Platinum": {
    "meta": "Amex x Morgan Stanley - $895 AF",
@@ -559,7 +561,8 @@
      }
     ],
     "notes": "Identical earning to the standard Platinum. The differentiator is redemption: points deposit into a Morgan Stanley brokerage account at a fixed cash rate. Requires an eligible Morgan Stanley account, which may carry its own fees."
-   }
+   },
+   "verify_priority": true
   },
   "Amex Gold": {
    "meta": "American Express - $325 AF",
@@ -670,7 +673,8 @@
      }
     ],
     "notes": "UPDATED Apr 30, 2026: prepaid hotels rose from 2x to 5x and prepaid car rentals were added at 2x. The supermarket category is narrower than it sounds - Costco, Walmart, and Target do not code as supermarkets, and neither do most meal-kit or online grocery services."
-   }
+   },
+   "verify_priority": true
   },
   "Bonvoy Brilliant": {
    "meta": "Amex Marriott Bonvoy Brilliant - $650 AF - Anniv Nov 27",
@@ -866,6 +870,13 @@
      "reset": "Per Stay",
      "desc": "Complimentary National Car Rental Emerald Club Executive status (enrollment required).",
      "value_type": "none"
+    },
+    {
+     "benefit": "Cell Phone Protection",
+     "value": 0,
+     "reset": "Per Stay",
+     "desc": "Pay your monthly cell phone bill with this card and get up to $800 per claim for damage or theft, $50 deductible, max 2 claims per year. Added in the card's 2026 refresh. Verified against upgradedpoints.com, Aug 2026.",
+     "value_type": "none"
     }
    ],
    "full_name": "Hilton Honors American Express Aspire Card",
@@ -978,7 +989,7 @@
      "benefit": "Capital One Lounges + Priority Pass",
      "value": 0,
      "reset": "Per Stay",
-     "desc": "Unlimited Capital One Lounge, Capital One Landing, and Priority Pass Select access (1,300+ lounges) for the primary cardholder after enrollment. IMPORTANT: as of Feb 1, 2026 authorized users no longer get free lounge access - the primary must pay $125/yr per additional cardholder to grant it.",
+     "desc": "Unlimited Capital One Lounge, Capital One Landing, and Priority Pass Select access (1,300+ lounges) for the primary cardholder after enrollment. IMPORTANT: as of Feb 1, 2026 authorized users no longer get free lounge access - the primary must pay $125/yr per additional cardholder to grant it. Guests can no longer join for free at Priority Pass lounges specifically ($35/visit as of Feb 1, 2026) - Capital One Lounge and Landing guest access is unaffected.",
      "value_type": "none"
     },
     {
@@ -1066,7 +1077,8 @@
      }
     ],
     "notes": "The strongest flat base rate among premium travel cards - 2x on everything with no categories to track. Miles transfer to 15+ airline and hotel partners at mostly 1:1."
-   }
+   },
+   "verify_priority": true
   },
   "Sapphire Reserve": {
    "meta": "Chase Sapphire Reserve - $795 AF - Anniv Sep 18",
@@ -1083,10 +1095,11 @@
     },
     {
      "benefit": "$500 The Edit Hotel Credit",
-     "value": 500,
+     "value": 250,
      "reset": "Calendar Year",
-     "desc": "Up to $500 in automatic statement credits per calendar year on prepaid The Edit bookings, max $250 per transaction. Two-night minimum. Qualifying purchases don't earn points. Started Jan 1, 2026.",
-     "value_type": "credit"
+     "desc": "Up to $500/year via two separate stays worth up to $250 each, at prepaid The Edit properties - no longer split by half-year as of Jan 1, 2026. Two-night minimum per stay. Qualifying purchases don't earn points. Verified against chase.com, Aug 2026.",
+     "value_type": "credit",
+     "count": 2
     },
     {
      "benefit": "$250 Select Hotels Credit (2026 only)",
@@ -1307,7 +1320,7 @@
    }
   },
   "Ritz-Carlton": {
-   "meta": "Chase Ritz-Carlton - $450 AF - Anniv Jul 14",
+   "meta": "Chase Ritz-Carlton - $450 AF - Anniv Jul 14 - legacy, closed to new applicants",
    "tab_label": "Ritz",
    "annual_fee": 450,
    "has_anniversary_benefits": true,
@@ -1561,10 +1574,11 @@
     },
     {
      "benefit": "4 Admirals Club Passes",
-     "value": 300,
+     "value": 75,
      "reset": "Calendar Year",
-     "desc": "Four 24-hour Admirals Club lounge passes per calendar year (over $300 value), deposited to your AAdvantage wallet. Each admits you + 1 adult guest + up to 3 kids; requires same-day AA/oneworld boarding pass. Unused passes expire Dec 31.",
-     "value_type": "estimate"
+     "desc": "Four single-use Admirals Club passes issued every calendar year (not cardmember year) - unused passes are forfeited at year end, not carried forward. Each pass covers the primary cardholder plus accompanying children under 18, valid 24 hours after activation with a same-day American or oneworld boarding pass. Authorized users cannot use them. Verified against citi.com, Aug 2026.",
+     "value_type": "estimate",
+     "count": 4
     },
     {
      "benefit": "Priority Pass Select",
@@ -1664,7 +1678,8 @@
      }
     ],
     "notes": "The 6x dining rate applies only during the Friday/Saturday overnight window - regular weekday dining earns the 1.5x base. The 1.5x base is the weakest among premium cards; the Venture X pays 2x."
-   }
+   },
+   "verify_priority": true
   },
   "Sapphire Preferred": {
    "meta": "Chase - $95 AF",
@@ -2144,10 +2159,11 @@
    "benefits": [
     {
      "benefit": "2 United Club One-Time Passes",
-     "value": 100,
+     "value": 50,
      "reset": "Card Anniversary",
-     "desc": "Two United Club one-time passes each account anniversary year.",
-     "value_type": "estimate"
+     "desc": "Two one-time United Club lounge passes each card anniversary year, worth about $100 combined. As of the 2025 United card refresh, the cardholder or an authorized user must be present to redeem - they can no longer be shared with someone traveling alone. Verified against chase.com, Aug 2026.",
+     "value_type": "estimate",
+     "count": 2
     },
     {
      "benefit": "$60 Rideshare Credit",
@@ -2214,6 +2230,12 @@
      "desc": "Two complimentary Economy Plus (extra legroom) upgrades after $40,000 in calendar-year purchases.",
      "gate": "$40,000 calendar-year card spend",
      "value_type": "none"
+    },
+    {
+     "benefit": "$100 JSX Credit",
+     "value": 100,
+     "reset": "Calendar Year",
+     "desc": "Up to $100 back annually on JSX, a public charter flight service, added in the 2025 United card refresh. Verified against chase.com and CNBC, Aug 2026."
     }
    ],
    "full_name": "United Explorer Card",
@@ -2294,7 +2316,8 @@
      }
     ],
     "notes": "Access to expanded United award inventory not available to non-cardholders."
-   }
+   },
+   "verify_priority": true
   },
   "United Quest": {
    "meta": "Chase x United - $350 AF",
@@ -2445,13 +2468,14 @@
      }
     ],
     "notes": "The strongest PQP earning of the personal United cards, plus a 1,000 PQP bonus credited after Feb 1 each year."
-   }
+   },
+   "verify_priority": true
   },
   "United Club Infinite": {
    "meta": "Chase x United - $695 AF",
    "tab_label": "United Club",
    "annual_fee": 695,
-   "has_anniversary_benefits": false,
+   "has_anniversary_benefits": true,
    "benefits": [
     {
      "benefit": "United Club Membership",
@@ -2463,7 +2487,7 @@
     {
      "benefit": "$200 Renowned Hotels Credit",
      "value": 200,
-     "reset": "Calendar Year",
+     "reset": "Card Anniversary",
      "desc": "Up to $200 annually toward Renowned Hotels & Resorts stays, plus on-property perks.",
      "value_type": "credit"
     },
@@ -2504,7 +2528,7 @@
     },
     {
      "benefit": "$150 Rideshare Credit",
-     "value": 12,
+     "value": 12.5,
      "reset": "Monthly",
      "desc": "Up to $12/month in rideshare statement credits plus an $18 bonus in December, $150/yr total.",
      "value_type": "credit"
@@ -2854,13 +2878,6 @@
    "annual_fee": 229,
    "has_anniversary_benefits": true,
    "benefits": [
-    {
-     "benefit": "$75 Southwest Travel Credit",
-     "value": 75,
-     "reset": "Card Anniversary",
-     "desc": "$75 in statement credits toward Southwest purchases each cardmember anniversary year.",
-     "value_type": "credit"
-    },
     {
      "benefit": "7,500 Anniversary Points",
      "value": 112,
@@ -3323,7 +3340,8 @@
      }
     ],
     "notes": "IHG points are worth only about 0.5-0.6 cents and EXPIRE after 12 months of account inactivity. The fourth-night-free benefit on award stays is where the real value sits, not the multipliers."
-   }
+   },
+   "verify_priority": true
   },
   "World of Hyatt": {
    "meta": "Chase x Hyatt - $95 AF",
@@ -3616,7 +3634,8 @@
      }
     ],
     "notes": "The broadest uncapped 3x travel definition of any Amex card. Closed to new applicants and being renamed the American Express Classic Green Card on Aug 20, 2026."
-   }
+   },
+   "verify_priority": true
   },
   "Amex EveryDay": {
    "meta": "American Express - $0 AF",
@@ -4032,7 +4051,8 @@
      }
     ],
     "notes": "Entry tier. Spend $10,000 in a calendar year to earn a Delta flight credit worth up to $200."
-   }
+   },
+   "verify_priority": true
   },
   "Delta SkyMiles Platinum": {
    "meta": "Amex x Delta - $350 AF",
@@ -4080,6 +4100,13 @@
      "value": 0,
      "reset": "Per Stay",
      "desc": "15% off when booking Delta award travel with miles via delta.com or the Fly Delta app, plus 20% back as a statement credit on eligible Delta in-flight food and beverage purchases.",
+     "value_type": "none"
+    },
+    {
+     "benefit": "Hertz Five Star Status",
+     "value": 0,
+     "reset": "Per Stay",
+     "desc": "Complimentary Hertz Five Star status - Hertz Gold+ enrollment and account linking required at delta.com/hertz. Verified against americanexpress.com, Aug 2026.",
      "value_type": "none"
     }
    ],
@@ -4220,6 +4247,13 @@
      "value": 0,
      "reset": "Calendar Year",
      "desc": "Annual MQD Headstart toward Medallion qualification plus MQD Boost earned on card spend, accelerating status for the next Medallion Year. Also complimentary upgrade priority over others at the same Medallion tier and fare.",
+     "value_type": "none"
+    },
+    {
+     "benefit": "Hertz President's Circle Status",
+     "value": 0,
+     "reset": "Per Stay",
+     "desc": "Complimentary Hertz President's Circle status - Hertz Gold+ enrollment and account linking required at delta.com/hertz. Verified against americanexpress.com, Aug 2026.",
      "value_type": "none"
     }
    ],
@@ -4921,30 +4955,30 @@
    }
   },
   "AAdvantage Executive": {
-   "meta": "Citi x American - $595 AF",
+   "meta": "Citi x American - $695 AF",
    "tab_label": "AA Exec",
-   "annual_fee": 595,
+   "annual_fee": 695,
    "has_anniversary_benefits": true,
    "benefits": [
     {
      "benefit": "Admirals Club Membership (+2 Guests)",
-     "value": 850,
+     "value": 1200,
      "reset": "Per Stay",
-     "desc": "Full Admirals Club membership for the primary cardmember - nearly 50 Admirals Clubs plus 60+ partner lounges. Admits 2 guests or immediate family. Same-day American or partner boarding pass required. Authorized users get the same access with guest privileges: $175 total for the first 3 AUs, then $175 each. Standalone membership costs up to $850 individual / $1,650 household.",
+     "desc": "Full Admirals Club membership for the primary cardmember - nearly 100 Admirals Club and partner lounges. Admits 2 guests or immediate family. Membership value rose to $1,200-$1,400 (by elite status tier) as of the card's Aug 23, 2026 refresh - $1,200 shown here as the conservative figure. Authorized users cost $175 each for the first 3, $175 each after. Verified against citi.com and the Citigroup Aug 2026 press release.",
      "value_type": "credit"
     },
     {
      "benefit": "$120 Grubhub Credit ($10/mo)",
      "value": 10,
      "reset": "Monthly",
-     "desc": "$10/month in Grubhub statement credits.",
+     "desc": "$10/month in Grubhub statement credits. Note: this benefit is being phased out for existing cardholders and ends Aug 31, 2027, per the card's Aug 23, 2026 refresh.",
      "value_type": "credit"
     },
     {
-     "benefit": "$120 Lyft Credit ($10/mo after 3 rides)",
-     "value": 10,
+     "benefit": "$180 Lyft Credit ($15/mo after 3 rides)",
+     "value": 15,
      "reset": "Monthly",
-     "desc": "$10 in Lyft credits each month after taking 3 eligible rides.",
+     "desc": "$15 in Lyft credits each month after taking 3 eligible rides, up to $180/year - increased from $10/month in the Aug 23, 2026 refresh. Verified against aa.com, Aug 2026.",
      "value_type": "credit"
     },
     {
@@ -4982,9 +5016,16 @@
      "reset": "Per Stay",
      "desc": "Statement-credit savings on eligible American Airlines in-flight food, beverage, and Wi-Fi purchases made with the card.",
      "value_type": "none"
+    },
+    {
+     "benefit": "$500 AA Vacations Credit",
+     "value": 250,
+     "reset": "Semi-Annual",
+     "desc": "New in the Aug 23, 2026 refresh: up to $250 back Jan-Jun and $250 Jul-Dec on American Airlines Vacations travel packages. Verified against aa.com and the Citigroup Aug 2026 press release.",
+     "value_type": "credit"
     }
    ],
-   "full_name": "Citi AAdvantage Executive World Elite Mastercard",
+   "full_name": "Citi AAdvantage Executive World Legend Mastercard",
    "search": "citi aadvantage executive world elite mastercard aadvantage executive citi american american airlines aa admirals",
    "terms": [
     {
@@ -5118,7 +5159,7 @@
    "meta": "Capital One - $95 AF",
    "tab_label": "Venture",
    "annual_fee": 95,
-   "has_anniversary_benefits": true,
+   "has_anniversary_benefits": false,
    "benefits": [
     {
      "benefit": "2x Everything",
@@ -5133,13 +5174,6 @@
      "reset": "Calendar Year",
      "desc": "Up to $120 statement credit for a Global Entry or TSA PreCheck application fee. Mark USED after redeeming and ignore until eligible again.",
      "value_type": "credit"
-    },
-    {
-     "benefit": "2 Capital One Lounge Passes",
-     "value": 0,
-     "reset": "Card Anniversary",
-     "desc": "Two complimentary Capital One Lounge visits per year. VERIFY on capitalone.com - Capital One tightened lounge access rules across its portfolio in Feb 2026, so confirm the current allowance before relying on it.",
-     "value_type": "none"
     },
     {
      "benefit": "Lifestyle Collection $50 Experience Credit",
@@ -6340,12 +6374,12 @@
      "value_type": "estimate"
     },
     {
-     "benefit": "8 Alaska Lounge Passes (2/quarter)",
+     "benefit": "8 Alaska Lounge Passes",
      "value": 0,
-     "reset": "Quarterly",
+     "reset": "Calendar Year",
      "desc": "Two Alaska Lounge passes deposited into your Atmos Rewards account at the start of each quarter, EXPIRING at quarter end - 8 per year, use them or lose them. NOTE: this is a count of 2 passes per quarter, not a dollar amount. Each covers Alaska Lounge access for one calendar day with a same-day flight on Alaska, Hawaiian, a oneworld airline, or an Alaska global partner.",
      "value_type": "none",
-     "count": 2
+     "count": 8
     },
     {
      "benefit": "10,000 Bonus Status Points",
@@ -6446,7 +6480,8 @@
      }
     ],
     "notes": "The 3x foreign spend category pairs directly with the card's lack of foreign transaction fees - genuinely unique. Like the Ascent, the 10% bonus is separate from the BofA Rewards tier system."
-   }
+   },
+   "verify_priority": true
   },
   "US Bank Smartly": {
    "meta": "U.S. Bank - $0 AF",
@@ -6717,7 +6752,8 @@
      "value": 0,
      "reset": "Calendar Year",
      "desc": "Eight Priority Pass visits per membership year - still usable at Priority Pass restaurants, a rarity.",
-     "value_type": "none"
+     "value_type": "none",
+     "count": 8
     },
     {
      "benefit": "3x Mobile Wallet (capped)",
@@ -6790,7 +6826,8 @@
      }
     ],
     "notes": "DEVALUED Dec 15, 2025: the previously unlimited 3x mobile wallet earning is now capped at $5,000 per cycle, and the $325 credit became Travel-Center-only. Points still redeem at 1.5 cents toward travel via Real-Time Rewards, which remains the card's structural edge. Closed to new applicants since Nov 2024."
-   }
+   },
+   "verify_priority": true
   },
   "JetBlue Card": {
    "meta": "Barclays x JetBlue - $0 AF",
@@ -8772,7 +8809,8 @@
      }
     ],
     "notes": "The 6x Marriott rate matches the $650 Bonvoy Brilliant at a $250 fee. Bonvoy points sit around 0.65-0.8 cents after the 2026 devaluation."
-   }
+   },
+   "verify_priority": true
   },
   "Choice Privileges Mastercard": {
    "meta": "Wyndham/Choice x Barclays - $0 AF",
@@ -9087,7 +9125,8 @@
      }
     ],
     "notes": "The Chase-issued twin of the Amex Bonvoy Bevy - same rates, same fee, same Gold status. Choose on issuer relationship and 5/24 standing rather than earning."
-   }
+   },
+   "verify_priority": true
   },
   "Amex Cash Magnet": {
    "meta": "American Express - $0 AF (closed to new applicants)",
@@ -9236,7 +9275,7 @@
    }
   },
   "Citi Prestige": {
-   "meta": "Citi - $495 AF (closed to new applicants)",
+   "meta": "Citi - $495 AF (closed to new applicants) - legacy, closed to new applicants",
    "tab_label": "Prestige",
    "annual_fee": 495,
    "has_anniversary_benefits": false,

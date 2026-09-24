@@ -726,6 +726,7 @@ hr.thin { border: none; border-top: 1px solid var(--hairline);
 .pergrid.n12 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .pergrid.n4  { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .pergrid.n2  { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pergrid.n8  { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .perchip { position: relative; display: flex; align-items: center;
   justify-content: center; min-height: 38px; padding: 0 var(--s1);
   border-radius: 10px; background: #1B2333;
@@ -886,3 +887,7 @@ ul.rates li:last-child { border-bottom: none; }
 .earn-notes { margin: var(--s3) 0 0; font-size: .74rem; line-height: 1.55;
   color: var(--ink-faint); border-left: 2px solid var(--hairline);
   padding-left: var(--s3); }
+
+/* ---------- trademark mark on the primary wordmark ---------- */
+.tm { font-size: .32em; font-weight: 600; color: var(--ink-faint);
+  vertical-align: super; margin-left: .12em; letter-spacing: 0; }

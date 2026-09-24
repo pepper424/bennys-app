@@ -33,12 +33,13 @@
     installDismissed: false,
     pushState: "unsupported",   // unsupported|off|on|blocked
     deleting: false,
+    earnOpen: {},               // card -> bool, survives repaints
     pushAsked: false,
     env: null                // injected {supabase, fetchJSON, now()}
   };
 
   var CARD_ORDER = [];
-  var BUILD = "3.4.0";
+  var BUILD = "3.7.0";
 
   /* ================= helpers ================= */
   function esc(s) { return L.esc(s); }
@@ -210,8 +211,13 @@
       var i = b.used_periods.indexOf(p);
       if (used && i < 0) b.used_periods.push(p);
       if (!used && i >= 0) b.used_periods.splice(i, 1);
-      b.available =
-        b.used_periods.indexOf(L.currentPeriod(b.reset, L.today(now()))) < 0;
+      if (L.RECURRING[b.reset]) {
+        b.available =
+          b.used_periods.indexOf(L.currentPeriod(b.reset, L.today(now())))
+            < 0;
+      } else if (b.count && b.count > 1) {
+        b.available = b.used_periods.length < b.count;
+      }
       persist(); paint();
     },
 
@@ -351,6 +357,7 @@
       cards.forEach(function (c) { delete S.profile.cardNotes[c]; });
       S.profile.order = S.profile.order || {};
       cards.forEach(function (c) { delete S.profile.order[c]; });
+      cards.forEach(function (c) { delete S.earnOpen[c]; });
       rebuild(); persist(true);
       if (S.tab.indexOf("card:") === 0 &&
           cards.indexOf(S.tab.slice(5)) >= 0) S.tab = "alerts";
@@ -514,7 +521,8 @@
     return '<div class="hero">' +
       '<img class="hero-icon" src="icon-192.png" alt="stackNtrack">' +
       '<div class="wordmark"><span class="wm-1">stack</span>' +
-      '<span class="wm-2">N</span><span class="wm-3">track</span></div>' +
+      '<span class="wm-2">N</span><span class="wm-3">track</span>' +
+      '<sup class="tm">&trade;</sup></div>' +
       '<div class="hero-thesis">Never let a credit die.</div>' +
       '<div class="hero-sub">Pick your cards and get a live dashboard ' +
       'of every credit, free night, and deadline you are owed. ' +
@@ -714,8 +722,10 @@
         (r.cap ? '<span class="rcap">' + esc(r.cap) + '</span>' : '') +
         '</div></li>';
     }).join("");
+    var open = !!(S.earnOpen || {})[card];
     return '<p class="earn-summary">' + esc(e.summary) + '</p>' +
-      '<details class="qa earn-qa"><summary>Earn details' +
+      '<details class="qa earn-qa" data-earn="' + esc(card) + '"' +
+      (open ? " open" : "") + '><summary>Earn details' +
       '<span class="qa-cur">' + esc(e.currency || "") + '</span></summary>' +
       '<div class="qa-a"><ul class="rates">' + rows + '</ul>' +
       (e.notes ? '<p class="earn-notes">' + esc(e.notes) + '</p>' : '') +
@@ -855,6 +865,40 @@
           '<span>' + lab + '</span></label>';
       });
       return h + "</div>";
+    }
+    if (b.count && b.count > 1) {
+      var used2 = b.used_periods || [];
+      if (compact) {
+        // Alerts view: one tap fills the next unused slot. There is no
+        // "current" slot the way a month has one, so pick the first
+        // free index; once all are gone, show it as fully captured.
+        var next = -1;
+        for (var i = 0; i < b.count; i++) {
+          if (used2.indexOf(i) < 0) { next = i; break; }
+        }
+        if (next < 0) {
+          return '<div class="markbtn on" style="cursor:default">' +
+            '<span class="markdot"></span><span class="marktext">All ' +
+            b.count + ' used</span></div>';
+        }
+        var left = b.count - used2.length;
+        return '<label class="markbtn">' +
+          '<input type="checkbox" data-a="period" data-k="' + esc(b.key) +
+          '" data-p="' + next + '">' +
+          '<span class="markdot"></span>' +
+          '<span class="marktext">Mark 1 of ' + left + ' used</span>' +
+          '</label>';
+      }
+      // Card tab: every slot shown, any of them togglable independently.
+      var gh = '<div class="pergrid n' + b.count + '">';
+      for (var j = 0; j < b.count; j++) {
+        var ju = used2.indexOf(j) >= 0;
+        gh += '<label class="perchip' + (ju ? " on" : "") + '">' +
+          '<input type="checkbox" data-a="period" data-k="' + esc(b.key) +
+          '" data-p="' + j + '"' + (ju ? " checked" : "") + '>' +
+          '<span>Use ' + (j + 1) + '</span></label>';
+      }
+      return gh + "</div>";
     }
     return '<label class="markbtn' + (b.available ? "" : " on") + '">' +
       '<input type="checkbox" data-a="single" data-k="' + esc(b.key) +
@@ -1213,7 +1257,11 @@
       '<div class="hint">Benefit data is reviewed against issuer ' +
       'sources on a regular schedule.</div>' +
       '<a class="setlink" href="privacy.html" target="_blank" ' +
-      'rel="noopener">Privacy policy</a></div>';
+      'rel="noopener">Privacy policy</a>' +
+      '<a class="setlink" href="terms.html" target="_blank" ' +
+      'rel="noopener">Terms of service</a>' +
+      '<div class="hint" style="margin-top:.6rem">' +
+      '&copy; 2026 stackNtrack. All rights reserved.</div></div>';
 
     h += '<div class="set-sec"><div class="set-lab">Account ' +
       'actions</div>' +
@@ -1335,7 +1383,8 @@
     var h = '<div class="hero" style="padding-bottom:.4rem">' +
       '<img class="hero-icon" src="icon-192.png" alt="stackNtrack">' +
       '<div class="wordmark"><span class="wm-1">stack</span>' +
-      '<span class="wm-2">N</span><span class="wm-3">track</span></div>' +
+      '<span class="wm-2">N</span><span class="wm-3">track</span>' +
+      '<sup class="tm">&trade;</sup></div>' +
       '<div class="hero-thesis">Never let a credit die.</div></div>';
 
     h += '<div class="sub" style="text-align:center;font-size:.92rem;' +
@@ -1414,7 +1463,8 @@
       return '<div class="hero" style="padding-top:4rem">' +
         '<div class="wordmark"><span class="wm-1">stack</span>' +
         '<span class="wm-2">N</span><span class="wm-3">track</span>' +
-        '</div><div class="hero-sub">Loading&hellip;</div></div>';
+        '<sup class="tm">&trade;</sup></div>' +
+        '<div class="hero-sub">Loading&hellip;</div></div>';
     }
     if (S.screen === "auth") return authView();
     if (S.screen === "onboard") return onboardView();
@@ -1776,6 +1826,19 @@
 
     document.addEventListener("pointerup", commitDrag);
     document.addEventListener("pointercancel", commitDrag);
+
+    /* The native "toggle" event on <details> does not bubble, so it has
+       to be caught in the capture phase. This only keeps S in sync with
+       what the DOM already shows - it must NOT call paint(), or an
+       open/close click would re-render mid-interaction and could fight
+       the browser's own toggle animation. */
+    document.addEventListener("toggle", function (e) {
+      var el = e.target;
+      var card = el.getAttribute && el.getAttribute("data-earn");
+      if (!card) return;
+      S.earnOpen = S.earnOpen || {};
+      S.earnOpen[card] = el.open;
+    }, true);
 
     /* global event delegation */
     document.addEventListener("click", function (e) {
